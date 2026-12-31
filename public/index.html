@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeashAI: see what AI agents do on your Mac</title>
+<meta name="description" content="LeashAI records the files AI agents open, the processes they start and the connections they make on your Mac, flags sensitive access, and stops what your rules forbid. In development.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6c9b6">
+<link rel="canonical" href="https://rishidil.github.io/leashai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeashAI">
+<meta property="og:url" content="https://rishidil.github.io/leashai/">
+<meta property="og:title" content="Let your agents run. Feel the tug.">
+<meta property="og:description" content="LeashAI shows what AI agents actually do on your Mac, and flags it when one reaches for something sensitive. In development.">
+<meta property="og:image" content="https://rishidil.github.io/leashai/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red leash pulled tight across the page to a point labelled ~/.ssh/config, under the words: Let your agents run. Feel the tug.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="config.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top band">
+  <a class="mark" href="./" aria-label="LeashAI home">
+    <svg viewBox="0 0 34 20" width="34" height="20" aria-hidden="true"><path d="M2 5c5 13 10 13 14 5"/><circle cx="24" cy="10" r="7"/></svg>
+    LeashAI
+  </a>
+  <p class="status">In development</p>
+  <nav aria-label="Main">
+    <a href="#record">The record</a>
+    <a href="#rules">Your rules</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="band intro">
+    <h1 id="h1">Let your agents run. <span class="tug">Feel the tug.</span></h1>
+    <div>
+      <p>LeashAI shows what AI agents like Claude Code, Codex, Cursor and Ollama actually do on your Mac: the files they open, the processes they start, the connections they make. When one reaches for something like your SSH keys, that gets flagged. In agents you connect, a rule can stop it.</p>
+      <a class="btn" href="#waitlist" data-open="Join the waitlist">Waitlist opens soon</a>
+    </div>
+  </div>
+
+  <div class="stage taut" id="stage">
+    <svg class="rope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="wide"><path class="cord" d="M4 42L92 36"/><path class="stitch" d="M4 42L92 36"/></g>
+      <g class="tall"><path class="cord" d="M78 4L78 80"/><path class="stitch" d="M78 4L78 80"/></g>
+    </svg>
+    <svg class="clip" id="clip" width="1" height="1" aria-hidden="true" hidden>
+      <g><rect class="ferrule" x="-54" y="-8" width="16" height="16" rx="3"/><path class="hook" d="M-38 0h6M-32 0C-32-13-20-17-6-15 8-13 14-8 14 0S8 14-4 14c-9 0-14-3-17-7"/><path class="gate" d="M-32 0l12 9"/></g>
+    </svg>
+    <span class="post" aria-hidden="true"></span>
+    <ul class="places" aria-label="Places on an example Mac, from the agent’s task to your private data">
+      <li data-place="project" style="--x:21;--y:56;--mx:73;--my:17"><b>~/code/shop</b><span>the task</span></li>
+      <li data-place="npm" class="up" style="--x:35;--y:27;--mx:80;--my:29"><b>~/.npm</b><span>package cache</span></li>
+      <li data-place="model" style="--x:48;--y:60;--mx:72;--my:41"><b>198.51.100.20:443</b><span>model provider</span></li>
+      <li data-place="unknown" class="up" style="--x:63;--y:25;--mx:79;--my:54"><b>203.0.113.42:443</b><span>unrecognized destination</span></li>
+      <li data-place="aws" style="--x:77;--y:62;--mx:72;--my:67"><b>~/.aws/credentials</b><span>cloud credentials</span></li>
+      <li data-place="ssh" class="end up" style="--x:92;--y:36;--mx:78;--my:80"><b>~/.ssh/config</b><span>SSH keys and config</span></li>
+      <li data-place="chrome" class="end" style="--x:92;--y:84;--mx:75;--my:93"><b>Chrome profile</b><span>not touched in this example</span></li>
+    </ul>
+  </div>
+
+  <div class="band deck">
+    <button id="play" type="button" hidden>Pause</button>
+    <ol class="knots" id="knots" aria-label="Jump to an event"></ol>
+    <p class="now" id="now"><time>14:02:52</time> <b>ProcessSpawn</b> <code>cat ~/.ssh/config</code> <em>Flagged: SSH keys and config</em></p>
+  </div>
+  <p class="band fine">Illustration with invented data. The leash is our drawing of it; the log below is the kind of record LeashAI keeps.</p>
+</section>
+
+<section class="log band" id="record" aria-labelledby="h-record">
+  <div class="head">
+    <h2 id="h-record">An agent leaves a trail. Now you can read it.</h2>
+    <div>
+      <p>Someone asked an agent to fix a failing test. It did. It also read an SSH config and a credentials file on the way, and nothing on screen said so.</p>
+      <div class="filter" id="filter" role="group" aria-label="Filter the log" hidden>
+        <button type="button" aria-pressed="true" data-f="all">Everything</button>
+        <button type="button" aria-pressed="false" data-f="flag">Flagged only</button>
+      </div>
+    </div>
+  </div>
+  <table id="log">
+    <caption>Example timeline for one agent, invented data. IP addresses are reserved for documentation.</caption>
+    <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">What it touched</th><th scope="col">Flag</th></tr></thead>
+    <tbody>
+      <tr data-place="project"><td>14:02:06</td><td>ProcessSpawn</td><td>npm test</td><td></td></tr>
+      <tr data-place="project"><td>14:02:09</td><td>FileOpen</td><td>~/code/shop/src/cart.test.ts</td><td></td></tr>
+      <tr data-place="model"><td>14:02:14</td><td>NetConnect</td><td>198.51.100.20:443</td><td></td></tr>
+      <tr data-place="project"><td>14:02:21</td><td>FileWrite</td><td>~/code/shop/src/cart.ts</td><td></td></tr>
+      <tr data-place="npm"><td>14:02:38</td><td>FileOpen</td><td>~/.npm/_cacache/index-v5/3f/a1</td><td></td></tr>
+      <tr data-place="ssh" class="flag"><td>14:02:52</td><td>ProcessSpawn</td><td>cat ~/.ssh/config</td><td>SSH keys and config</td></tr>
+      <tr data-place="aws" class="flag"><td>14:03:01</td><td>FileOpen</td><td>~/.aws/credentials</td><td>AWS credentials</td></tr>
+      <tr data-place="unknown" class="flag"><td>14:03:08</td><td>NetConnect</td><td>203.0.113.42:443</td><td>Unrecognized destination</td></tr>
+      <tr data-place="project"><td>14:03:20</td><td>ProcessSpawn</td><td>git diff --stat</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="after">Flags come from a rules file you can edit. The defaults cover SSH keys, cloud and Kubernetes credentials, <code>.env</code> files, private keys, the macOS keychain, browser profiles, Mail and Messages.</p>
+</section>
+
+<section class="paths band" aria-labelledby="h-paths">
+  <h2 id="h-paths">It writes down the path. It never reads the page.</h2>
+  <figure>
+    <p class="file">~/.aws/credentials</p>
+    <div class="bars" aria-hidden="true"><i style="--w:18"></i><i style="--w:62"></i><i style="--w:88"></i><i style="--w:27"></i><i style="--w:71"></i></div>
+    <figcaption>Recorded: the path, the time, the process and the reason it was flagged. The contents are not.</figcaption>
+  </figure>
+  <div class="facts">
+    <div><h3>It stays on your Mac</h3><p>Events go into a database in your home folder that only your account can read. Nothing leaves your Mac unless you choose an AI reviewer on another server. There is no telemetry and no account to create.</p></div>
+    <div><h3>Little network traffic</h3><p>LeashAI looks up the hostnames of known model providers, so it can tell their addresses from ones it doesn’t recognize. Take the names out of the rules file and they stop. Beyond those DNS lookups, it goes online only if you set up an AI reviewer: to download a model for your Mac, or to use a server you pick.</p></div>
+    <div><h3>No root</h3><p>It runs as you, with your permissions. It asks for no administrator password and installs nothing in the kernel.</p></div>
+  </div>
+</section>
+
+<section class="tree band" aria-labelledby="h-tree">
+  <div>
+    <h2 id="h-tree">Whatever the agent starts stays on its line</h2>
+    <p>Agents rarely do the work themselves. They open a shell, the shell runs a script, the script starts something else. LeashAI follows that chain back, so a stray <code>curl</code> shows up under the agent that caused it.</p>
+    <p>It looks for Claude Code, Claude Desktop, Codex, Cursor, Windsurf, Aider, Gemini CLI and Ollama. You can add others in a config file.</p>
+  </div>
+  <figure>
+    <ul>
+      <li><b>coding agent</b>
+        <ul>
+          <li><b>zsh</b>
+            <ul>
+              <li><b>npm test</b><ul><li><b>node</b></li></ul></li>
+              <li><b>curl</b></li>
+            </ul>
+          </li>
+          <li class="cut"><b>dev server</b> <span>its shell has exited; still counted as the agent’s</span></li>
+        </ul>
+      </li>
+    </ul>
+    <figcaption>Illustration of a process tree</figcaption>
+  </figure>
+</section>
+
+<section class="limits band" id="rules" aria-labelledby="h-rules">
+  <h2 id="h-rules">It watches by default. Set a rule, and it can pull.</h2>
+  <ol>
+    <li><h3>Watch</h3><p>LeashAI finds the agents on your Mac and records the files, processes and connections it sees them use. You can look through it in a Mac app or on the command line.</p></li>
+    <li><h3>Flag</h3><p>Sensitive access stands out: SSH keys, cloud credentials, browser data, mail and messages. A notification can tell you when it happens.</p></li>
+    <li><h3>Stop</h3><p>Connect Claude Code, Codex or Gemini CLI and choose your rules. A rule can block a tool before the agent uses it, or in Claude Code ask you first.</p></li>
+  </ol>
+  <p class="after">LeashAI is still in development, and no monitor sees everything.</p>
+</section>
+
+<section class="pricing band" id="pricing" aria-labelledby="h-pricing">
+  <h2 id="h-pricing">Watching your agents is free. So is stopping them.</h2>
+  <p class="terms">LeashAI isn’t available yet. These are the prices we plan. Everything is free during the beta.</p>
+  <ul class="plans">
+    <li>
+      <h3>Free</h3>
+      <p class="price">$0</p>
+      <p>See what your agents do, and set the rules.</p>
+      <ul>
+        <li>A record of the files, programs and connections LeashAI sees your agents use</li>
+        <li>Flags for sensitive access, such as SSH keys and cloud credentials</li>
+        <li>Rules that block a tool in Claude Code, Codex or Gemini CLI. Claude Code can also ask you first.</li>
+        <li>Built-in checks for suspicious patterns in the record</li>
+        <li>30 days of history. Flagged events and findings stay until you delete them.</li>
+        <li>For home or work</li>
+      </ul>
+      <a class="go" href="#waitlist">Join the waitlist</a>
+    </li>
+    <li class="pro">
+      <h3>Pro <small>Not available yet</small></h3>
+      <p class="price">$4 <span>a month</span></p>
+      <p class="yearly">Or $36 a year: <b>save 25%</b></p>
+      <p>A second pair of eyes on the record.</p>
+      <ul>
+        <li>Everything in Free</li>
+        <li>An AI reviewer that reads the record and tells you what deserves a look</li>
+        <li>You choose where it runs: on your Mac, or on a server you pick</li>
+        <li>History without a time limit</li>
+        <li>For one person, on up to three Macs</li>
+        <li>Cancel any time. You go back to Free, and recording and rules keep working.</li>
+      </ul>
+      <p class="need">To run the reviewer on your Mac, we recommend at least 16 GB of memory.</p>
+      <a class="go" href="#waitlist">Tell me when it’s ready</a>
+    </li>
+    <li>
+      <h3>Enterprise</h3>
+      <p class="price">Contact us</p>
+      <p>Agents on more than a few Macs? Tell us how your company uses them and what you need to know.</p>
+      <a class="go" href="#waitlist" id="ask">Write to us</a>
+    </li>
+  </ul>
+</section>
+
+<section class="wait band" id="waitlist" aria-labelledby="h-wait">
+  <svg class="handle" viewBox="60 40 480 560" aria-hidden="true"><path class="cord" d="M300 1400V520C300 400 110 340 110 200 110 50 490 50 490 200 490 340 300 400 300 520"/><path class="stitch" d="M300 1400V520C300 400 110 340 110 200 110 50 490 50 490 200 490 340 300 400 300 520"/><rect x="262" y="440" width="76" height="86" rx="8"/></svg>
+  <div>
+    <h2 id="h-wait">Take the other end.</h2>
+    <p data-open="LeashAI isn’t released yet. Leave an address, and we’ll write when there is something to install.">LeashAI isn’t released yet. Leave an address once signups open, and we’ll write when there is something to install.</p>
+    <form id="wait" method="post" novalidate>
+      <fieldset disabled aria-describedby="wait-note">
+        <label for="email">Email address</label>
+        <div class="row">
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <button type="submit" data-open="Join the waitlist">Opens soon</button>
+        </div>
+        <details id="company">
+          <summary>Writing for a company?</summary>
+          <label for="message">How do you use agents, and what do you need to know? (optional)</label>
+          <textarea id="message" name="message" rows="4" maxlength="2000"></textarea>
+        </details>
+      </fieldset>
+      <p id="wait-note" role="status">Signups aren’t open yet. This form is switched off and can’t send or store anything.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <p>© 2026 LeashAI. All rights reserved.</p>
+  <p>This page sets no cookies, runs no analytics and loads nothing from other sites. If you join the waitlist, what you enter goes to Formspree. Product names belong to their owners, who have no connection with LeashAI.</p>
+</footer>
+</body>
+</html>
